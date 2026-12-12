@@ -9,3 +9,9 @@
 The thesis repository license and permissions for BaliMask3D meshes, textures, render derivatives and fine-tuned weights are pending.
 
 The [redistribution review](docs/redistribution.md) records separate upstream code, weight and research-asset terms and the scope of the private source allowlist.
+
+The [InstantMesh demo overlay](demo/instantmesh/) is the research application layered on TencentARC's InstantMesh. The research fork adds the Gradio workflow, checkpoint registry, compatibility loader and export service. The directory retains the [upstream license](demo/instantmesh/LICENSE) and file-level notices. See the [demo guide](docs/demo.md) for locally supplied components.
+
+The restored Wonder3D research notebook contains local setup and compatibility instructions for the upstream checkout. Consult the [current source license](https://github.com/xxlong0/Wonder3D/blob/main/LICENSE) and [v1.0 model card](https://huggingface.co/flamehaze1115/wonder3d-v1.0) separately.
+
+The selected normalized training meshes and rendered previews are derived from BaliMask3D by I Nyoman Tri Anindia Putra, Anny Yuniarti and Hadziq Fabroyir. The [official dataset](https://doi.org/10.6084/m9.figshare.28730099) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,2 @@
+*.sh text eol=lf
+assets/templates/**/*.obj -text

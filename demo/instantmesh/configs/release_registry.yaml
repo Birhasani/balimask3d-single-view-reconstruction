@@ -1,0 +1,25 @@
+models:
+  instantmesh_pretrained:
+    label: "InstantMesh Pretrained"
+    type: pretrained
+    checkpoint: null
+  instantmesh_i1:
+    label: "InstantMesh Fine-tuned I1"
+    type: finetuned
+    checkpoint: "checkpoints/I1/Salinan best_meshval_combined_I1_depthnormal.pt"
+  instantmesh_i2:
+    label: "InstantMesh Fine-tuned I2"
+    type: finetuned
+    checkpoint: "checkpoints/I2/Salinan best_meshval_combined_I2_supervision_same_trainable.pt"
+  instantmesh_i3:
+    label: "InstantMesh Fine-tuned I3"
+    type: finetuned
+    checkpoint: "checkpoints/I3/Salinan best_meshval_combined_I3_trainable_plus_supervision.pt"
+  instantmesh_i4_tmd:
+    label: "InstantMesh Fine-tuned I4-TMD"
+    type: finetuned
+    checkpoint: "checkpoints/I4/Salinan best_meshval_tmd_I4_topology_aware_max.pt"
+  instantmesh_i4_combined:
+    label: "InstantMesh Fine-tuned I4-Combined"
+    type: finetuned
+    checkpoint: "checkpoints/I4_combined/Salinan best_meshval_combined_I4_topology_aware_max.pt"

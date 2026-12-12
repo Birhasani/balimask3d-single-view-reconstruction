@@ -19,6 +19,8 @@ data/rendered/
 
 workspace/
 ckpts/
+/checkpoints/
+/instantmesh-runtime/
 *.obj
 *.ply
 *.glb

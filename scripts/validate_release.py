@@ -12,7 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SECRET = re.compile(r"hf_[A-Za-z0-9]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{30,}|BEGIN [A-Z ]*PRIVATE KEY")
 PRIVATE = re.compile(r"Othercomputers|My Laptop|[A-Za-z]:[\\/]+Users[\\/]|/content/drive/MyDrive/[^'\"]*Tugas_Akhir")
-ALLOWED = {"", ".md", ".cff", ".json", ".csv", ".ipynb", ".py", ".txt"}
+ALLOWED = {"", ".md", ".cff", ".json", ".csv", ".ipynb", ".py", ".txt", ".sh", ".yaml"}
+SHOWCASE = {f"assets/showcase/instantmesh_i1_mask1_view000_{stage}.png" for stage in ("oriented", "final")}
+TEMPLATES = {f"assets/templates/Meshes_norm_v2/{mask}/model.obj" for mask in (20, 23, 26)}
 errors = []
 counts = {"files": 0, "bytes": 0, "notebooks": 0, "code_cells": 0, "cell_magics": 0}
 
@@ -44,7 +46,12 @@ for rel in sorted(set(filter(None, files))):
     path = ROOT / rel
     counts["files"] += 1
     counts["bytes"] += path.stat().st_size
-    if path.stat().st_size > 90 * 1024**2 or path.suffix not in ALLOWED or ".git" in path.parts:
+    if rel in SHOWCASE and path.stat().st_size <= 1024**2:
+        with path.open("rb") as stream:
+            if stream.read(8) != b"\x89PNG\r\n\x1a\n":
+                errors.append(f"Invalid PNG header in {rel}")
+        continue
+    if path.stat().st_size > 90 * 1024**2 or (path.suffix not in ALLOWED and rel not in TEMPLATES) or ".git" in path.parts:
         errors.append(f"Unexpected file {rel}")
         continue
     source = path.read_text(encoding="utf-8-sig")
@@ -73,6 +80,12 @@ for rel in sorted(set(filter(None, files))):
 splits = json.loads((ROOT / "configs/object_split.json").read_text())
 assert {key:len(ids) for key,ids in splits.items()} == {"train":21,"val":3,"test":3}
 assert len({item for ids in splits.values() for item in ids}) == 27
+for mask in {item for ids in splits.values() for item in ids}:
+    for view_set in ("cameras.json", "cameras_depth_normal.json"):
+        cameras = json.loads((ROOT / "configs/cameras" / mask / view_set).read_text())
+        assert {camera["view_index"] for camera in cameras} == set(range(36))
+        assert len(cameras) == 36
+        assert {camera["radius"] for camera in cameras} == {1.2 if mask == "11" else 3.0}
 scenarios = json.loads((ROOT / "configs/training_scenarios.json").read_text())
 assert set(scenarios) == {f"{family}{i}" for family in "TI" for i in range(1, 5)}
 with (ROOT / "results/calibrated_render_geometry_ranking.csv").open(newline="") as stream:

@@ -1,0 +1,56 @@
+{
+  "T1": {
+    "model_repo": "Withmebear/balimask3d-triposr-finetuned",
+    "path_in_repo": "checkpoints/T1/Salinan best_meshval_combined_T1_lightweight_decoder_meshval.pt",
+    "size_bytes": 1679027233,
+    "sha256": "1f9e789a3e5338bf4680badad0c7e0a2ecd5427dc3a49fb821153467201bb65f"
+  },
+  "T2": {
+    "model_repo": "Withmebear/balimask3d-triposr-finetuned",
+    "path_in_repo": "checkpoints/T2/Salinan best_meshval_combined_T2_depth_mask_normal_decoder_meshval.pt",
+    "size_bytes": 1679031215,
+    "sha256": "ee8bf2fc8abf55d4f99872b9338f435d456367eaaa9c3e0ffc414436b7f3e077"
+  },
+  "T3": {
+    "model_repo": "Withmebear/balimask3d-triposr-finetuned",
+    "path_in_repo": "checkpoints/T3/best_meshval_combined_T3_wider_lastblocks_depthnormal_meshval.pt",
+    "size_bytes": 2006526408,
+    "sha256": "5cb48203f1ce90f726a9d3be5f10b35eb9e0df64291f75595d4237fa2c825872"
+  },
+  "T4": {
+    "model_repo": "Withmebear/balimask3d-triposr-finetuned",
+    "path_in_repo": "checkpoints/T4/best_meshval_combined_T4_topologyaware_depthnormal_refine_meshval.pt",
+    "size_bytes": 2031700581,
+    "sha256": "0decbd080b2156ad20dc807f61368aee7b3ee4500b2b511dea0bd52eb7dec456"
+  },
+  "I1": {
+    "model_repo": "Withmebear/balimask3d-instantmesh-finetuned",
+    "path_in_repo": "checkpoints/I1/Salinan best_meshval_combined_I1_depthnormal.pt",
+    "size_bytes": 1514854442,
+    "sha256": "c9ad99aecf56d17f467a6326244770b2b38dd858de4e5c0fd8ebe994904f2bd4"
+  },
+  "I2": {
+    "model_repo": "Withmebear/balimask3d-instantmesh-finetuned",
+    "path_in_repo": "checkpoints/I2/Salinan best_meshval_combined_I2_supervision_same_trainable.pt",
+    "size_bytes": 1514862445,
+    "sha256": "5bbc2efb7632ca439dc22351ae572cc828779731c040dd2208f557cd1956cb53"
+  },
+  "I3": {
+    "model_repo": "Withmebear/balimask3d-instantmesh-finetuned",
+    "path_in_repo": "checkpoints/I3/Salinan best_meshval_combined_I3_trainable_plus_supervision.pt",
+    "size_bytes": 1514862445,
+    "sha256": "d4a3ea47e41fc4068833af1f8aec6e9a52bd2ecbfcf70bae4378cc4d30c64903"
+  },
+  "I4-TMD": {
+    "model_repo": "Withmebear/balimask3d-instantmesh-finetuned",
+    "path_in_repo": "checkpoints/I4/Salinan best_meshval_tmd_I4_topology_aware_max.pt",
+    "size_bytes": 1514855748,
+    "sha256": "560249fd9b52d49551f96d67d71fd8323313cfa092fc6b52a6f6934cdcda26a6"
+  },
+  "I4-Combined": {
+    "model_repo": "Withmebear/balimask3d-instantmesh-finetuned",
+    "path_in_repo": "checkpoints/I4_combined/Salinan best_meshval_combined_I4_topology_aware_max.pt",
+    "size_bytes": 1514858373,
+    "sha256": "1e49f4d710db9eb31b1b307e3ab2ccb9001c04e9fb2df4072fb60e3a2293a2ce"
+  }
+}

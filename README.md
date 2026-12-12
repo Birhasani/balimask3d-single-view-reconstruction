@@ -33,11 +33,22 @@ BaliMask3D contains 27 objects and 972 rendered views. The [split configuration]
 
 Set `BALIMASK3D_WORKSPACE` to a writable directory with working copies of the authorized inputs. Use separate environments for each baseline, training workflow and the demo. The [reproducibility guide](docs/reproducibility.md) describes setup and the remaining runtime dependencies. [Scenario configuration](configs/training_scenarios.json) distinguishes notebook defaults from values observed in history logs. The fine-tuned checkpoints are hosted in private Hugging Face repositories: [TripoSR T1-T4](https://huggingface.co/Withmebear/balimask3d-triposr-finetuned) and [InstantMesh I1-I4](https://huggingface.co/Withmebear/balimask3d-instantmesh-finetuned). Access requires permission to those private repositories. The [checkpoint guide](docs/checkpoints.md) lists download commands, SHA256 verification, and result-linkage caveats.
 
+## One-image inference and Gradio
+
+Open the notebooks in separate environments. In Colab, enable access to private GitHub repositories and authorize GitHub when prompted. Alternatively download the notebook from GitHub and upload it to Colab. The notebook runtime still needs any local checkouts or dependencies specified in the opening cell.
+
+- TripoSR pretrained and T1-T4 ([notebook](notebooks/06_demo/triposr_single_image.ipynb) | [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/triposr_single_image.ipynb))
+- InstantMesh pretrained and I1-I4 ([notebook](notebooks/06_demo/instantmesh_inference.ipynb) | [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/instantmesh_inference.ipynb))
+- Wonder3D pretrained ([notebook](notebooks/06_demo/wonder3d_inference.ipynb) | [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/wonder3d_inference.ipynb))
+- Gradio launcher ([notebook](notebooks/06_demo/launch_gradio.ipynb) | [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/launch_gradio.ipynb))
+
+Use the [checkpoint downloader](docs/checkpoints.md) to fetch one verified file at a time. See the [Gradio launch guide](docs/demo.md) for the application dependencies.
+
 ## Results and interpretation
 
 The [calibrated evaluation table](results/calibrated_render_geometry_ranking.csv) preserves the 11 aggregate rows exported by the evaluation notebook. Wonder3D Pretrained ranks first in its combined ranking, followed by TripoSR T1 and InstantMesh I1. The evaluation uses Chamfer distance, percentile Hausdorff distance, F-score, thickness ratio error, silhouette IoU, depth MAE and normal cosine similarity. See the [research audit](docs/research-audit.md) for formulas, metric differences and test-time access to ground-truth information.
 
-Post-optimization uses training templates selected with multi-view target-mask descriptors and can use test ground-truth bounds for alignment. Treat those results as calibrated comparisons. Representative visuals and static showcase assets await redistribution approval.
+Post-optimization uses training templates selected with multi-view target-mask descriptors and can use test ground-truth bounds for alignment. Treat those results as calibrated comparisons. A [paired InstantMesh I1 preview](assets/showcase/README.md) illustrates the oriented and final stages for one test view.
 
 ## Demo and citation
 

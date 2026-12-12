@@ -32,3 +32,13 @@ Use the exact `path_in_repo` values from each repository's `checkpoint_manifest.
 For TripoSR, the notebooks name T1-T4 as first-choice files, but the test manifests omit checkpoint IDs, so final table-to-weight lineage is not proven. For InstantMesh, I1-I3 test manifests name the corresponding checkpoint, and I4 names TMD. The I4 combined checkpoint is a separate validation-selected artifact and is not the evaluated I4 checkpoint. `best_meshval_combined_I4_variation.pt` remains unlocated and is not claimed to exist.
 
 Use the matching scenario config and a restricted loader. [Colab smoke test](../notebooks/06_demo/instantmesh_colab_gpu_smoke.ipynb) | [Redistribution status](redistribution.md)
+
+### Download one checkpoint
+
+Authenticate to the private Hub and run from the release checkout:
+
+```bash
+python scripts/download_checkpoint.py I1 --output-dir ./checkpoints
+```
+
+Use T1, T2, T3, T4, I1, I2, I3, I4-TMD or I4-Combined. The downloader uses the exact Hub path and checks the local byte count and SHA256 before returning it. Installation requires Python 3.11 or later and huggingface_hub. Official pretrained weights are resolved by the original model code. No I4-variation entry exists in the release registry.
