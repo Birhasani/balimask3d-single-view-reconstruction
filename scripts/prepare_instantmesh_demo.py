@@ -28,7 +28,7 @@ def assemble(dependencies, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dependencies", help="Authorized local InstantMesh demo checkout")
+    parser.add_argument("dependencies", help="Official InstantMesh checkout or authorized local demo checkout")
     parser.add_argument("destination", help="New writable directory for the assembled demo")
     args = parser.parse_args()
     print(assemble(args.dependencies, args.destination))

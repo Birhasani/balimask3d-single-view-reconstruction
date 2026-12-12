@@ -13,13 +13,13 @@ def load_registry():
     return json.loads(REGISTRY.read_text(encoding="utf-8"))
 
 
-def download_checkpoint(scenario, output_dir="checkpoints"):
+def download_checkpoint(scenario, output_dir="checkpoints", *, token=None):
     from huggingface_hub import hf_hub_download
 
     entry = load_registry()[scenario]
     path = Path(hf_hub_download(
         repo_id=entry["model_repo"], filename=entry["path_in_repo"],
-        local_dir=output_dir,
+        local_dir=output_dir, token=token,
     ))
     if path.stat().st_size != entry["size_bytes"]:
         raise ValueError(f"Unexpected checkpoint size: {path}")

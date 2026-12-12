@@ -40,9 +40,9 @@ Open the notebooks in separate environments. In Colab, enable access to private 
 - TripoSR pretrained and T1-T4 ([notebook](notebooks/06_demo/triposr_single_image.ipynb) | [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/triposr_single_image.ipynb))
 - InstantMesh pretrained and I1-I4 ([notebook](notebooks/06_demo/instantmesh_inference.ipynb) | [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/instantmesh_inference.ipynb))
 - Wonder3D pretrained ([notebook](notebooks/06_demo/wonder3d_inference.ipynb) | [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/wonder3d_inference.ipynb))
-- Gradio launcher ([notebook](notebooks/06_demo/launch_gradio.ipynb) | [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/launch_gradio.ipynb))
+- Gradio web launcher [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/launch_gradio_web.ipynb)
 
-Use the [checkpoint downloader](docs/checkpoints.md) to fetch one verified file at a time. See the [Gradio launch guide](docs/demo.md) for the application dependencies.
+Use the [checkpoint downloader](docs/checkpoints.md) to fetch one verified file at a time. For the web demo, use a fresh Python 3.12 Colab GPU runtime with a CUDA toolkit compatible with PyTorch. Start with pretrained InstantMesh and add I1, I2, I3, I4-TMD or I4-Combined as needed. The app displays six synthesized views and an interactive mesh, and exports GLB, textured OBJ in ZIP, and an orbit MP4 when enabled. Gradio share links are temporary and depend on the active runtime. See the [launch and troubleshooting guide](docs/demo.md).
 
 ## Results and interpretation
 
