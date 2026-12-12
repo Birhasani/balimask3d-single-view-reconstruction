@@ -48,7 +48,20 @@ Use the [checkpoint downloader](docs/checkpoints.md) to fetch one verified file 
 
 The [calibrated evaluation table](results/calibrated_render_geometry_ranking.csv) preserves the 11 aggregate rows exported by the evaluation notebook. Wonder3D Pretrained ranks first in its combined ranking, followed by TripoSR T1 and InstantMesh I1. The evaluation uses Chamfer distance, percentile Hausdorff distance, F-score, thickness ratio error, silhouette IoU, depth MAE and normal cosine similarity. See the [research audit](docs/research-audit.md) for formulas, metric differences and test-time access to ground-truth information.
 
-Post-optimization uses training templates selected with multi-view target-mask descriptors and can use test ground-truth bounds for alignment. Treat those results as calibrated comparisons. A [paired InstantMesh I1 preview](assets/showcase/README.md) illustrates the oriented and final stages for one test view.
+The training-template run selects references using multi-view target-mask descriptors. The separate alignment audit uses test GT bounds and ICP, and its template stage falls back to a copy. A [paired InstantMesh I1 preview](assets/showcase/README.md) illustrates the oriented and final stages for one test view.
+
+## Mesh post-optimization and saved reconstructions
+
+Use the [one-mesh notebook](notebooks/06_demo/mesh_post_optimization.ipynb) or [Open in Colab](https://colab.research.google.com/github/Birhasani/balimask3d-single-view-reconstruction/blob/main/notebooks/06_demo/mesh_post_optimization.ipynb) for OBJ, PLY, or GLB inputs and OBJ geometry export. Standalone mode runs the supported geometry stages without GT. The reference-assisted mode uses the training-template pipeline with GT, an optional training template, and recorded orientation settings.
+
+Get exact available evaluation meshes and pre/post pairs from the [private reconstruction-results dataset](https://huggingface.co/datasets/Withmebear/balimask3d-reconstruction-results). The [pipeline guide](docs/post_optimization.md) distinguishes both protocols, the missing-template fallback, GT alignment, checkpoint lineage and texture limitations. See the [exported result values](results/README.md) and the [existing I1 comparison preview](assets/showcase/README.md). The new one-mesh workflow has not been run end to end on research data.
+
+| Archived pre/post example | Samples | Mean Chamfer distance, before → after |
+| --- | ---: | ---: |
+| Alignment audit, InstantMesh I1 | 6 views of mask 1 | 0.33118 → 0.13929 |
+| Training-template run, InstantMesh I1 | 12 views across 3 masks | 0.45354 → 0.45713 |
+
+Values are rounded here. The audit delta includes test-GT alignment. Each row uses its own metric protocol and sample selection. [Alignment-audit CSV](results/alignment_audit_prepost_wide.csv) · [Training-template CSV](results/template_guided_prepost_by_model.csv)
 
 ## Demo and citation
 
