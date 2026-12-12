@@ -31,7 +31,7 @@ flowchart LR
 
 BaliMask3D contains 27 objects and 972 rendered views. The [split configuration](configs/object_split.json) records 21 training, 3 validation and 3 test objects. Access to the meshes, renders and full metadata requires authorization. See the [dataset guide](docs/dataset.md).
 
-Set `BALIMASK3D_WORKSPACE` to a writable directory with working copies of the authorized inputs. Use separate environments for each baseline, training workflow and the demo. The [reproducibility guide](docs/reproducibility.md) describes setup and the remaining runtime dependencies. [Scenario configuration](configs/training_scenarios.json) distinguishes notebook defaults from values observed in history logs. The [checkpoint guide](docs/checkpoints.md) describes the planned model repositories and loading paths.
+Set `BALIMASK3D_WORKSPACE` to a writable directory with working copies of the authorized inputs. Use separate environments for each baseline, training workflow and the demo. The [reproducibility guide](docs/reproducibility.md) describes setup and the remaining runtime dependencies. [Scenario configuration](configs/training_scenarios.json) distinguishes notebook defaults from values observed in history logs. The fine-tuned checkpoints are hosted in private Hugging Face repositories: [TripoSR T1-T4](https://huggingface.co/Withmebear/balimask3d-triposr-finetuned) and [InstantMesh I1-I4](https://huggingface.co/Withmebear/balimask3d-instantmesh-finetuned). Access requires permission to those private repositories. The [checkpoint guide](docs/checkpoints.md) lists download commands, SHA256 verification, and result-linkage caveats.
 
 ## Results and interpretation
 
@@ -52,4 +52,4 @@ Siapkan salinan data yang telah diizinkan, atur `BALIMASK3D_WORKSPACE`, lalu buk
 The [alignment-audit final-stage table](results/alignment_audit_final_stage.csv) matches the defense slides for the four rounded Wonder3D geometry metrics. It uses six views of test mask 1 and ground-truth alignment. The [alignment-audit pre/post comparison](results/alignment_audit_prepost_wide.csv) and the [separate template-guided stage aggregate](results/template_guided_prepost_by_model.csv) preserve their respective source protocols.
 
 
-For the exact result scopes and the verified checkpoint lineage, see [evaluation protocols](docs/evaluation_protocols.md), [checkpoint verification](docs/checkpoints.md) and [redistribution review](docs/redistribution.md). The [Colab GPU smoke test](notebooks/06_demo/instantmesh_colab_gpu_smoke.ipynb) checks pretrained and I1 on one input and records their exports.
+For the exact result scopes and the verified checkpoint lineage, see [evaluation protocols](docs/evaluation_protocols.md), [checkpoint verification and download](docs/checkpoints.md) and [redistribution review](docs/redistribution.md). The [Colab GPU smoke test](notebooks/06_demo/instantmesh_colab_gpu_smoke.ipynb) checks pretrained and I1 on one input and records their exports.

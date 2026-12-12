@@ -1,4 +1,4 @@
-﻿# Checkpoint verification
+# Checkpoint verification
 
 I1–I3 test manifests each name one combined-score checkpoint across 108 predictions. I4 names the TMD checkpoint across 108 predictions. For all four scenarios, the 12 calibrated evaluation rows each match the test manifest's `mesh_obj` exactly after normalizing path separators and removing the host mount prefix. This establishes the saved evaluation lineage. Numerical reproduction and tensor loading still require an inference test.
 
@@ -13,4 +13,22 @@ The first two files belong to the `I4_topology_aware_max` scenario. The save rul
 
 T1–T4 notebook execution outputs identify the combined-validation checkpoints. Each 108-row test prediction manifest pairs with all 12 calibrated rows on experiment, object, view and the last three prediction path components. The enclosing run directories differ and the scenario CSVs omit checkpoint IDs. Exact mesh identity and the final weight-to-table link remain unresolved. T1/T2 use autosweep manifests and T3/T4 use fixed manifests.
 
-Use the matching scenario config and a restricted loader. [Colab smoke test](../notebooks/06_demo/instantmesh_colab_gpu_smoke.ipynb) · [Redistribution status](redistribution.md)
+## Private Hugging Face downloads
+
+The trained weights are available only to authorized members of these private model repositories:
+
+- TripoSR T1-T4: https://huggingface.co/Withmebear/balimask3d-triposr-finetuned
+- InstantMesh I1-I4 plus the separate I4 combined alternative: https://huggingface.co/Withmebear/balimask3d-instantmesh-finetuned
+
+Install the Hugging Face CLI, authenticate with an account that has repository access (`hf auth login`), then download only the required file. For example:
+
+```powershell
+hf download Withmebear/balimask3d-instantmesh-finetuned SHA256SUMS --repo-type model --local-dir .\model-download
+hf download Withmebear/balimask3d-instantmesh-finetuned "checkpoints/I1/Salinan best_meshval_combined_I1_depthnormal.pt" --repo-type model --local-dir .\model-download
+```
+
+Use the exact `path_in_repo` values from each repository's `checkpoint_manifest.json`. From `.\model-download`, verify downloaded artifacts against `SHA256SUMS` (`sha256sum -c SHA256SUMS`, or compare with `Get-FileHash <downloaded-file> -Algorithm SHA256` on Windows). These repositories do not bundle official pretrained weights, source code, datasets, or caches. Load each checkpoint with its matching scenario configuration and compatible upstream dependencies. Tensor loading and inference were not tested during this publication.
+
+For TripoSR, the notebooks name T1-T4 as first-choice files, but the test manifests omit checkpoint IDs, so final table-to-weight lineage is not proven. For InstantMesh, I1-I3 test manifests name the corresponding checkpoint, and I4 names TMD. The I4 combined checkpoint is a separate validation-selected artifact and is not the evaluated I4 checkpoint. `best_meshval_combined_I4_variation.pt` remains unlocated and is not claimed to exist.
+
+Use the matching scenario config and a restricted loader. [Colab smoke test](../notebooks/06_demo/instantmesh_colab_gpu_smoke.ipynb) | [Redistribution status](redistribution.md)
