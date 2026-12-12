@@ -1,0 +1,13 @@
+{
+  "repo_id": "Withmebear/balimask3d-rendered",
+  "repo_type": "dataset",
+  "layout": "Dataset/BaliMask3D",
+  "renders": "Renders_bali36_v1",
+  "normalized_meshes": "Meshes_norm_v2",
+  "split": "object_split.json",
+  "camera_settings": "rendering.json",
+  "objects": 27,
+  "views_per_object": 36,
+  "original_doi": "10.6084/m9.figshare.28730099",
+  "revision": "7e3bdf5e8ad8f11e1bed696f6c660c17ca915ded"
+}

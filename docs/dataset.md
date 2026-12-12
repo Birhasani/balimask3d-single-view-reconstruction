@@ -1,15 +1,31 @@
-# BaliMask3D dataset
+# BaliMask3D dataset acquisition
 
-The source split metadata has 972 rows and 27 distinct object IDs. Every object has 36 unique view IDs and a single split assignment. Test objects are 1, 4 and 21. Validation objects are 2, 3 and 5. The [complete split](../configs/object_split.json) contains opaque IDs and partition membership.
+## Option A: reproduce preprocessing from original objects
 
-Use a working copy of the dataset supplied through an authorized access channel. The notebooks expect normalized meshes plus RGB, masks, depth and normals, camera JSON and per-view metadata. Several historical notebooks expect the layout `Dataset/BaliMask3D` below the workspace. Build that layout in a writable workspace and rewrite input manifests to refer to the corresponding local assets. The object split JSON provides membership for validating reconstructed metadata.
+Download the original [BaliMask3D Figshare release](https://doi.org/10.6084/m9.figshare.28730099) by I Nyoman Tri Anindia Putra, Anny Yuniarti and Hadziq Fabroyir under CC BY 4.0. Use the [preprocessing notebooks](../notebooks/01_dataset_preparation/) in order to normalize meshes, render RGB and masks, render depth and normals, and build metadata. Set BALIMASK3D_BLENDER when running the Blender/WSL workflow. The published objects and their original completion preprocessing differ from the rendered inputs produced by Birhasani Raka Abiansyah for this thesis.
 
-Use the authors' [official Figshare dataset](https://doi.org/10.6084/m9.figshare.28730099) under CC BY 4.0 for the source data. The [data descriptor](https://doi.org/10.1038/s41597-025-05505-8) describes the publisher's preprocessing. The thesis-specific render bundle has no separate Hub mirror. Regenerate it using the [preprocessing notebooks](../notebooks/01_dataset_preparation/). The split check verifies metadata assignments. Asset equality and near-duplicate geometry across IDs require a separate audit.
+The historical RGB script defaults globally to radius 3.0. Reproducing the set requires the recorded override of 1.2 for training mask 11. Use the [saved camera metadata](../configs/cameras/) and [render settings](../configs/rendering.json).
 
-The [camera settings](../configs/rendering.json) record notebook defaults and the selected object-level camera metadata checked against those settings. Set `BALIMASK3D_BLENDER` to the appropriate Blender executable when running the original Blender/WSL workflow.
+## Option B: use the exact archived thesis inputs
 
-For object 11, both saved RGB and depth/normal camera metadata report radius 1.2. The RGB notebook passes a global radius of 3.0, so rerunning its defaults would fail to reproduce this object's saved cameras. Match the saved camera metadata when reproducing that render. Object 1 uses radius 3.0 in both files.
+The [private BaliMask3D Rendered dataset](https://huggingface.co/datasets/Withmebear/balimask3d-rendered) preserves Renders_bali36_v1 and Meshes_norm_v2, plus the split CSVs, camera and depth metadata, normalized OBJ and MTL files, and available referenced textures. Both fine-tuned model families refer to this archive. It contains 27 masks and 972 views. The [object split](../configs/object_split.json) assigns 21, 3, and 3 objects to training, validation and test.
 
-All 972 split rows were checked. The 36 rows for training mask 11 record radius 1.2 and the 936 rows for the other 26 masks record 3.0. Mask 11's RGB and depth/normal camera JSONs each confirm all 36 views at 1.2. The rendering configuration was preserved.
+Install huggingface_hub in a publishing or data-download environment with Python 3.11 or later and authenticate with a read credential for the private dataset. Run these commands from the GitHub release checkout:
 
-The [saved camera JSONs](../configs/cameras/) contain the RGB and depth/normal camera records for each object. The three [selected training templates](../assets/templates/README.md) come from the normalized meshes used by the template-guided run.
+```bash
+hf auth login
+# Complete dataset for the thesis training notebooks
+python scripts/download_rendered_dataset.py --dest workspace/Dataset/BaliMask3D
+# Test subset only
+python scripts/download_rendered_dataset.py --split test --dest workspace/test-only/Dataset/BaliMask3D
+# One object only
+python scripts/download_rendered_dataset.py --object 11 --dest workspace/mask11/Dataset/BaliMask3D
+```
+
+Set BALIMASK3D_WORKSPACE to the parent of Dataset, such as workspace. For a non-default layout set the equivalent path in the notebook. The downloader resolves one Hub commit, verifies the selected bytes against the published SHA256 manifest, then writes both notebook CSV variants with local absolute paths and the original fields. Use separate destinations for different subsets. A test-only subset omits the training templates, prediction manifests and calibrated render result tables. For template-based reproduction, get the complete dataset or also retrieve masks 20, 23 and 26. See the [template notes](../assets/templates/README.md) and [evaluation protocols](evaluation_protocols.md).
+
+The source views are 1024 x 1024 with 36 azimuths spaced 10 degrees apart at elevation 0 degrees. Both saved camera sets use radius 1.2 for mask 11, but their position and target differ by about 0.03746 normalized scene units in all 36 views. The release preserves both camera sets. Depth PNG and the floating EXR capture relative shader depth in place of metric depth. Read the per-view statistics and dataset card for the full conventions and validation notes.
+
+Three saved material references for masks 1, 11 and 20 point to two texture filenames absent from the archived inventory. The material files and existing RGB captures are preserved. Fresh mesh texturing may require recovering those source textures.
+
+The integrity audit found seven groups of byte-identical camera JSONs across objects or camera modalities. Those files retain their original lookup paths. The checked RGB, masks, depth and normal images contained no byte-identical files.

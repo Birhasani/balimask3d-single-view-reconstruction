@@ -29,7 +29,7 @@ flowchart LR
 
 ## Data, environment and model weights
 
-BaliMask3D contains 27 objects and 972 rendered views. The [split configuration](configs/object_split.json) records 21 training, 3 validation and 3 test objects. Access to the meshes, renders and full metadata requires authorization. See the [dataset guide](docs/dataset.md).
+BaliMask3D contains 27 objects and 972 rendered views. The [split configuration](configs/object_split.json) records 21 training, 3 validation and 3 test objects. Use the two acquisition options in the [dataset guide](docs/dataset.md). The [official Figshare release](https://doi.org/10.6084/m9.figshare.28730099) contains the original objects. The [private Hugging Face dataset](https://huggingface.co/datasets/Withmebear/balimask3d-rendered) contains the thesis renders and normalized meshes, so you can start training without rerendering.
 
 Set `BALIMASK3D_WORKSPACE` to a writable directory with working copies of the authorized inputs. Use separate environments for each baseline, training workflow and the demo. The [reproducibility guide](docs/reproducibility.md) describes setup and the remaining runtime dependencies. [Scenario configuration](configs/training_scenarios.json) distinguishes notebook defaults from values observed in history logs. The fine-tuned checkpoints are hosted in private Hugging Face repositories: [TripoSR T1-T4](https://huggingface.co/Withmebear/balimask3d-triposr-finetuned) and [InstantMesh I1-I4](https://huggingface.co/Withmebear/balimask3d-instantmesh-finetuned). Access requires permission to those private repositories. The [checkpoint guide](docs/checkpoints.md) lists download commands, SHA256 verification, and result-linkage caveats.
 
