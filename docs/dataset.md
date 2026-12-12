@@ -8,12 +8,11 @@ The historical RGB script defaults globally to radius 3.0. Reproducing the set r
 
 ## Option B: use the exact archived thesis inputs
 
-The [private BaliMask3D Rendered dataset](https://huggingface.co/datasets/Withmebear/balimask3d-rendered) preserves Renders_bali36_v1 and Meshes_norm_v2, plus the split CSVs, camera and depth metadata, normalized OBJ and MTL files, and available referenced textures. Both fine-tuned model families refer to this archive. It contains 27 masks and 972 views. The [object split](../configs/object_split.json) assigns 21, 3, and 3 objects to training, validation and test.
+The [BaliMask3D Rendered dataset](https://huggingface.co/datasets/Withmebear/balimask3d-rendered) preserves Renders_bali36_v1 and Meshes_norm_v2, plus the split CSVs, camera and depth metadata, normalized OBJ and MTL files, and available referenced textures. Both fine-tuned model families refer to this archive. It contains 27 masks and 972 views. The [object split](../configs/object_split.json) assigns 21, 3, and 3 objects to training, validation and test.
 
-Install huggingface_hub in a publishing or data-download environment with Python 3.11 or later and authenticate with a read credential for the private dataset. Run these commands from the GitHub release checkout:
+Install huggingface_hub in a publishing or data-download environment with Python 3.11 or later and download anonymously from the public dataset. Set HF_TOKEN only if using a gated copy. Run these commands from the GitHub release checkout:
 
 ```bash
-hf auth login
 # Complete dataset for the thesis training notebooks
 python scripts/download_rendered_dataset.py --dest workspace/Dataset/BaliMask3D
 # Test subset only

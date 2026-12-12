@@ -14,7 +14,7 @@ The saved alignment audit uses 12,000 ICP samples with at most 40 iterations, X-
 
 ## One-mesh demonstration
 
-Use the [CPU notebook](../notebooks/06_demo/mesh_post_optimization.ipynb) and an authorized checkout of this release. For private Colab access, download the code archive from GitHub, upload and extract it in the runtime, then set RELEASE_ROOT to the extracted checkout. The adapter loads the actual stage function definitions and literal defaults from the training-template notebook without running its batch cells. The demo uses Trimesh 4.4.9, NumPy, pandas, SciPy and Plotly. The historical research environment was not locked in full.
+Use the [CPU notebook](../notebooks/06_demo/mesh_post_optimization.ipynb) and a clone of this public release. Clone the public GitHub repository in Colab, then set RELEASE_ROOT to the extracted checkout. The adapter loads the actual stage function definitions and literal defaults from the training-template notebook without running its batch cells. The demo uses Trimesh 4.4.9, NumPy, pandas, SciPy and Plotly. The historical research environment was not locked in full.
 
 - **Mode A** accepts OBJ, PLY or GLB surface geometry and applies the source orientation and cleanup, soft symmetry, detail preservation and Taubin smoothing routines. Thickness correction is available with an explicit thickness-to-width prior. There is no GT alignment or template guidance. A supplied GT can be used for metrics in its existing coordinate basis after optimization.
 - **Mode B** calls the original per-sample research function. It requires GT in the correct basis and uses the provided orientation and bbox setting. With a template, it matches the template to the prediction with bbox alignment and rigid ICP before guidance. With no template, guidance keeps its input and thickness correction uses the saved training median, if enabled. The original per-stage geometry evaluator runs against GT in this mode. To reproduce a saved sample, supply its original prediction, transform fields and recorded training template. The alignment audit instead uses ICP against test GT and has its own original notebook.
@@ -22,13 +22,12 @@ Use the [CPU notebook](../notebooks/06_demo/mesh_post_optimization.ipynb) and an
 
 ## Download saved results
 
-The [private reconstruction-results dataset](https://huggingface.co/datasets/Withmebear/balimask3d-reconstruction-results) includes the saved predictions and before/after pairs keyed by protocol, scenario, object, and view. Read its results manifest before selecting an artifact. The calibrated cohort has 80 exact archived input meshes and 48 documented missing paths for InstantMesh I1–I4. No similarly named prediction was substituted. The alignment audit provides 66 pairs across all scenarios, and the separate training-template run provides 56 pairs. Each archive preserves the original mesh precision.
+The [reconstruction-results dataset](https://huggingface.co/datasets/Withmebear/balimask3d-reconstruction-results) includes the saved predictions and before/after pairs keyed by protocol, scenario, object, and view. Read its results manifest before selecting an artifact. The calibrated cohort has 80 exact archived input meshes and 48 documented missing paths for InstantMesh I1–I4. No similarly named prediction was substituted. The alignment audit provides 66 pairs across all scenarios, and the separate training-template run provides 56 pairs. Each archive preserves the original mesh precision.
 
-Authenticate to the private Hub using a read credential, then fetch the index first:
+Public downloads are anonymous by default; set HF_TOKEN only for a gated copy, then fetch the index first:
 
 ```bash
-hf auth login
-hf download Withmebear/balimask3d-reconstruction-results results_manifest.csv SHA256SUMS --repo-type dataset --revision 8fa68b511c4b36e2a815f93a6950cc0772e117ec --local-dir workspace/results-download
+hf download Withmebear/balimask3d-reconstruction-results results_manifest.csv SHA256SUMS --repo-type dataset --revision b240d369d2df781fda3372b3296f0f10cb9ceefa --local-dir workspace/results-download
 ```
 
 Use the exact relative path from the desired manifest row in a second download command at the same revision. Fetch its listed materials and textures to the same directory when needed, preserving paths. The manifest SHA256 can be checked against the selected file without downloading the entire archive.

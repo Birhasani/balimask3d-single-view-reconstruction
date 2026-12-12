@@ -2,7 +2,7 @@
 
 ## Colab launch
 
-1. Open the [web launcher notebook](../notebooks/06_demo/launch_gradio_web.ipynb) in a fresh Linux GPU runtime with Python 3.12. Use Colab Secrets to grant the notebook access to GH_TOKEN for the private source checkout. Add HF_TOKEN only when downloading fine-tuned weights.
+1. Open the [web launcher notebook](../notebooks/06_demo/launch_gradio_web.ipynb) in a fresh Linux GPU runtime with Python 3.12. The public source clones without credentials. Fine-tuned weights also download anonymously; set HF_TOKEN only if your Hub access policy requires it.
 2. Run cells 2 through 6 to check CUDA, clone the release, assemble the original app with the pinned InstantMesh dependency files, run the original bootstrap, and cache the official DINO, Zero123++ and InstantMesh weights. Use the runtime disk or select a cache and output directory on your own mounted Drive.
 3. In cell 7 choose the fine-tuned variants you want. An empty list exposes pretrained only. Cell 8 downloads just the selected files and verifies their SHA256. It builds a launch-specific registry with the existing model IDs.
 4. Run cells 9 and 10. Open the URL printed by the running app. Share mode exposes the demo to anyone with the link. The link is temporary and depends on the server and Colab runtime. Run cell 11 to stop that process before changing variants or restarting.
@@ -20,7 +20,7 @@ python scripts/prepare_instantmesh_demo.py ./instantmesh-upstream ./instantmesh-
 cd instantmesh-runtime
 bash scripts/bootstrap_colab.sh
 cd ..
-# Optional. Authenticate to the private Hub first.
+# Public weights download anonymously. Set HF_TOKEN only for a gated copy.
 python scripts/download_checkpoint.py I1 --output-dir ./checkpoints
 cd instantmesh-runtime
 python app.py --host 127.0.0.1 --config configs/release_registry.yaml --checkpoint-dir ../checkpoints --output-dir ../outputs
@@ -38,7 +38,7 @@ Open http://127.0.0.1:7860 or forward the port over authenticated SSH. The full 
 
 ## Hugging Face Spaces compatibility report
 
-Colab and Gradio are the primary demo. A Space is optional and deferred. A dedicated GPU Docker Space could keep the current app and bootstrap with a compatible CUDA image, writable model cache and private secret configuration. Persistent storage, start-up latency, cost and dedicated GPU memory need verification before deployment.
+Colab and Gradio are the primary demo. A Space is optional and deferred. A dedicated GPU Docker Space could keep the current app and bootstrap with a compatible CUDA image, writable model cache and optional secret configuration. Persistent storage, start-up latency, cost and dedicated GPU memory need verification before deployment.
 
 - The existing app is pinned to Gradio 3.41.2 with the corresponding FastAPI, Starlette and Pydantic dependencies. Verify host compatibility before selecting a Spaces SDK and version.
 - Dedicated CUDA hosting needs compatible PyTorch, CUDA toolkit, Ninja/build toolchain and nvdiffrast. Native extension and GPU-dependent preprocessing checks need a GPU validation run. Existing code lazily loads official model assets and then applies a selected reconstruction overlay. Keep Hub model identity and cache paths explicit.

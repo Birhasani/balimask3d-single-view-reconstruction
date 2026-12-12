@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 
@@ -17,6 +18,10 @@ def download_checkpoint(scenario, output_dir="checkpoints", *, token=None):
     from huggingface_hub import hf_hub_download
 
     entry = load_registry()[scenario]
+    # Do not silently use cached credentials for this public release.
+    # An explicit HF_TOKEN remains available for gated resources.
+    if token is None:
+        token = os.environ.get("HF_TOKEN") or False
     path = Path(hf_hub_download(
         repo_id=entry["model_repo"], filename=entry["path_in_repo"],
         local_dir=output_dir, token=token,

@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 
 
@@ -64,14 +65,16 @@ def download(destination, split=None, masks=None, revision=DEFAULT_REVISION):
     from huggingface_hub import HfApi, hf_hub_download, snapshot_download
 
     root = Path(destination).resolve()
-    commit = HfApi().dataset_info(REPO_ID, revision=revision, token=True).sha
+    # Public release is anonymous by default; HF_TOKEN is opt-in for gated copies.
+    token = os.environ.get("HF_TOKEN") or False
+    commit = HfApi().dataset_info(REPO_ID, revision=revision, token=token).sha
     if not commit:
         raise RuntimeError("Could not resolve the dataset revision.")
 
     def fetch(filename):
         return Path(hf_hub_download(
             repo_id=REPO_ID, repo_type="dataset", filename=filename,
-            revision=commit, token=True,
+            revision=commit, token=token,
         ))
 
     sums = {}
@@ -92,7 +95,7 @@ def download(destination, split=None, masks=None, revision=DEFAULT_REVISION):
         if (not r["mask_id"] or r["mask_id"] in objects) and r["path"] not in VIEW_MANIFESTS
     }
     snapshot_download(
-        REPO_ID, repo_type="dataset", revision=commit, token=True, local_dir=root,
+        REPO_ID, repo_type="dataset", revision=commit, token=token, local_dir=root,
         allow_patterns=list(selected),
     )
     for relative, row in selected.items():
