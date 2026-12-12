@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the undergraduate thesis when using this research."
+title: "Optimisasi Mesh pada Model Single-View 3D Reconstruction Berbasis Deep Learning untuk Objek Topeng Bali"
+type: software
+authors:
+  - family-names: Abiansyah
+    given-names: Birhasani Raka
+preferred-citation:
+  type: thesis
+  title: "Optimisasi Mesh pada Model Single-View 3D Reconstruction Berbasis Deep Learning untuk Objek Topeng Bali"
+  authors:
+    - family-names: Abiansyah
+      given-names: Birhasani Raka

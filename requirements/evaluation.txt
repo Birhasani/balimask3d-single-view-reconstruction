@@ -1,0 +1,8 @@
+trimesh
+numpy
+pandas
+scipy
+tqdm
+Pillow
+matplotlib
+openpyxl

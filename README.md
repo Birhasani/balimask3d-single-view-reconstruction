@@ -1,0 +1,55 @@
+# BaliMask3D single-view reconstruction
+
+**Optimisasi Mesh pada Model Single-View 3D Reconstruction Berbasis Deep Learning untuk Objek Topeng Bali**
+*Mesh Optimization for Deep Learning–Based Single-View 3D Reconstruction of Balinese Masks*
+Undergraduate thesis by Birhasani Raka Abiansyah.
+
+This study evaluates how single-image 3D reconstruction handles the shape and thickness of Balinese masks. It compares pretrained TripoSR, InstantMesh and Wonder3D, evaluates eight fine-tuning scenarios, and investigates staged mesh post-optimization with training-set templates.
+
+## Workflow
+
+```mermaid
+flowchart LR
+    A[Normalize meshes] --> B[Render 36 views per object]
+    B --> C[Object-level train, validation and test splits]
+    C --> D[Pretrained baselines and fine-tuning]
+    D --> E[Calibrated geometry and render evaluation]
+    D --> F[Template-guided mesh post-optimization]
+    F --> G[Stage-wise evaluation]
+```
+
+| Step | Implementation | Inputs and outputs |
+| --- | --- | --- |
+| 1 | [Dataset preparation](notebooks/01_dataset_preparation/) | Authorized meshes → normalized meshes, RGB, masks, depth, normals and metadata |
+| 2 | [Pretrained baselines](notebooks/02_baseline/) | Test images and official base weights → predicted meshes |
+| 3 | [Fine-tuning](notebooks/03_finetuning/) | T1–T4 and I1–I4 → validation checkpoints and predictions |
+| 4 | [Calibrated evaluation](notebooks/04_evaluation/) | Oriented prediction manifest and calibrated render tables → geometry metrics and combined results |
+| 5 | [Post-optimization](notebooks/05_post_optimization/) | Predictions, multi-view mask descriptors and training meshes → staged meshes and metric tables |
+| 6 | [Single-image InstantMesh](notebooks/06_demo/instantmesh_single_image.ipynb) | User image and the research demo service → OBJ, GLB and ZIP |
+
+## Data, environment and model weights
+
+BaliMask3D contains 27 objects and 972 rendered views. The [split configuration](configs/object_split.json) records 21 training, 3 validation and 3 test objects. Access to the meshes, renders and full metadata requires authorization. See the [dataset guide](docs/dataset.md).
+
+Set `BALIMASK3D_WORKSPACE` to a writable directory with working copies of the authorized inputs. Use separate environments for each baseline, training workflow and the demo. The [reproducibility guide](docs/reproducibility.md) describes setup and the remaining runtime dependencies. [Scenario configuration](configs/training_scenarios.json) distinguishes notebook defaults from values observed in history logs. The [checkpoint guide](docs/checkpoints.md) describes the planned model repositories and loading paths.
+
+## Results and interpretation
+
+The [calibrated evaluation table](results/calibrated_render_geometry_ranking.csv) preserves the 11 aggregate rows exported by the evaluation notebook. Wonder3D Pretrained ranks first in its combined ranking, followed by TripoSR T1 and InstantMesh I1. The evaluation uses Chamfer distance, percentile Hausdorff distance, F-score, thickness ratio error, silhouette IoU, depth MAE and normal cosine similarity. See the [research audit](docs/research-audit.md) for formulas, metric differences and test-time access to ground-truth information.
+
+Post-optimization uses training templates selected with multi-view target-mask descriptors and can use test ground-truth bounds for alignment. Treat those results as calibrated comparisons. Representative visuals and static showcase assets await redistribution approval.
+
+## Demo and citation
+
+The [demo guide](docs/demo.md) documents the original Gradio application, a single-image inference notebook and the feasibility of a Hugging Face Space. GPU runtime validation is pending.
+
+For citation use [CITATION.cff](CITATION.cff). See [third-party notices](THIRD_PARTY_NOTICES.md) for model and dependency attribution.
+
+### Mulai cepat
+
+Siapkan salinan data yang telah diizinkan, atur `BALIMASK3D_WORKSPACE`, lalu buka notebook sesuai tahap penelitian. Untuk satu gambar, gunakan notebook InstantMesh pada tahap 6 dan ikuti petunjuk lingkungan CUDA pada panduan demo.
+
+The [alignment-audit final-stage table](results/alignment_audit_final_stage.csv) matches the defense slides for the four rounded Wonder3D geometry metrics. It uses six views of test mask 1 and ground-truth alignment. The [alignment-audit pre/post comparison](results/alignment_audit_prepost_wide.csv) and the [separate template-guided stage aggregate](results/template_guided_prepost_by_model.csv) preserve their respective source protocols.
+
+
+For the exact result scopes and the verified checkpoint lineage, see [evaluation protocols](docs/evaluation_protocols.md), [checkpoint verification](docs/checkpoints.md) and [redistribution review](docs/redistribution.md). The [Colab GPU smoke test](notebooks/06_demo/instantmesh_colab_gpu_smoke.ipynb) checks pretrained and I1 on one input and records their exports.

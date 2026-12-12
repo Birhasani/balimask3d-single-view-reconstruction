@@ -1,0 +1,52 @@
+{
+  "image_size": 1024,
+  "views": 36,
+  "vertical_field_of_view_deg_notebook_label": 40.0,
+  "rgb_mask": {
+    "samples": 128,
+    "radius_default": 3.0,
+    "recorded_radius_overrides": {
+      "11": 1.2
+    }
+  },
+  "depth_normal": {
+    "samples": 64,
+    "radius_default": 3.0,
+    "radius_overrides": {
+      "11": 1.2
+    },
+    "depth_margin_ratio": 0.01,
+    "depth_power": 0.65,
+    "near_is_white": true
+  },
+  "observed_camera_metadata": {
+    "1": {
+      "cameras.json": {
+        "record_count": 36,
+        "radii": [
+          3.0
+        ]
+      },
+      "cameras_depth_normal.json": {
+        "record_count": 36,
+        "radii": [
+          3.0
+        ]
+      }
+    },
+    "11": {
+      "cameras.json": {
+        "record_count": 36,
+        "radii": [
+          1.2
+        ]
+      },
+      "cameras_depth_normal.json": {
+        "record_count": 36,
+        "radii": [
+          1.2
+        ]
+      }
+    }
+  }
+}

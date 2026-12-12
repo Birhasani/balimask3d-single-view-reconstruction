@@ -1,0 +1,603 @@
+{
+  "T1": {
+    "optimizer": "AdamW",
+    "notebook_defaults": {
+      "SEED": 42,
+      "WEIGHT_NAME": "model.ckpt",
+      "FREEZE_STRATEGY": "T1_lightweight_decoder_meshval",
+      "MAX_TRAINABLE_RATIO": 0.15,
+      "BEST_EPOCH_CRITERION": "score_composite"
+    },
+    "config_class_defaults": {
+      "RenderTrainConfig": {
+        "cond_size": 256,
+        "render_size": 96,
+        "n_total_views": 36,
+        "elevation_deg": 0.0,
+        "camera_distance": 2.2,
+        "fovy_deg": 45.0,
+        "crop_foreground": true,
+        "crop_pad_ratio": 0.12
+      },
+      "TrainConfig": {
+        "epochs": 18,
+        "min_epochs": 8,
+        "batch_size": 1,
+        "grad_accum_steps": 4,
+        "mixed_precision": true,
+        "num_workers": 0,
+        "lr_head": 8e-05,
+        "lr_encoder": 0.0,
+        "weight_decay": 0.0001,
+        "grad_clip": 1.0,
+        "use_scheduler": true,
+        "scheduler_factor": 0.5,
+        "scheduler_patience": 3,
+        "scheduler_min_lr": 1e-06,
+        "use_multiview_aux": true,
+        "aux_views_per_sample": 2,
+        "aux_min_gap": 2,
+        "aux_loss_prob": 0.85,
+        "w_src_rgb": 1.0,
+        "w_src_bg": 0.25,
+        "w_src_mask": 1.1,
+        "w_aux_rgb": 0.5,
+        "w_aux_bg": 0.0,
+        "w_aux_mask": 0.8,
+        "use_opacity_compact": true,
+        "w_opacity_compact": 0.0025,
+        "use_opacity_tv": true,
+        "w_opacity_tv": 0.0003,
+        "w_mask_dice": 0.5,
+        "early_stop_patience": 8,
+        "best_metric": "meshval_combined"
+      },
+      "MeshValConfig": {
+        "enabled": true,
+        "every_n_epochs": 1,
+        "n_val_samples": 12,
+        "mesh_resolution": 128,
+        "mesh_threshold": 12.0,
+        "n_cd": 10000,
+        "n_tmd": 1024,
+        "fscore_threshold": 0.02
+      },
+      "LossConfig": {
+        "w_rgb_l1": 1.0,
+        "w_bg_l1": 0.2,
+        "w_mask_bce": 0.5,
+        "w_mask_dice": 0.0
+      },
+      "InferenceConfig": {
+        "cond_size_infer": 320,
+        "mesh_resolution": 128,
+        "mesh_threshold": 12.0,
+        "use_gpu": true,
+        "fallback_cpu": true,
+        "keep_largest_component": true,
+        "smooth_iterations": 1
+      }
+    },
+    "observed_history_fields": {
+      "epoch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ]
+    },
+    "trainable_ratio": null
+  },
+  "T2": {
+    "optimizer": "AdamW",
+    "notebook_defaults": {
+      "SEED": 42,
+      "WEIGHT_NAME": "model.ckpt",
+      "FREEZE_STRATEGY": "T2_depth_mask_normal_decoder_meshval",
+      "MAX_TRAINABLE_RATIO": 0.15,
+      "BEST_EPOCH_CRITERION": "score_composite"
+    },
+    "config_class_defaults": {
+      "RenderTrainConfig": {
+        "cond_size": 256,
+        "render_size": 112,
+        "n_total_views": 36,
+        "elevation_deg": 0.0,
+        "camera_distance": 2.2,
+        "fovy_deg": 45.0,
+        "crop_foreground": true,
+        "crop_pad_ratio": 0.12
+      },
+      "TrainConfig": {
+        "epochs": 24,
+        "min_epochs": 10,
+        "batch_size": 1,
+        "grad_accum_steps": 4,
+        "mixed_precision": true,
+        "num_workers": 0,
+        "lr_head": 7e-05,
+        "lr_encoder": 0.0,
+        "weight_decay": 0.0001,
+        "grad_clip": 1.0,
+        "use_scheduler": true,
+        "scheduler_factor": 0.5,
+        "scheduler_patience": 2,
+        "scheduler_min_lr": 5e-07,
+        "use_multiview_aux": true,
+        "aux_views_per_sample": 2,
+        "aux_min_gap": 2,
+        "aux_loss_prob": 0.9,
+        "w_src_rgb": 1.0,
+        "w_src_bg": 0.2,
+        "w_src_mask": 1.25,
+        "w_aux_rgb": 0.45,
+        "w_aux_bg": 0.0,
+        "w_aux_mask": 0.85,
+        "use_depth_loss": true,
+        "use_normal_proxy_loss": true,
+        "w_src_depth": 0.75,
+        "w_aux_depth": 0.35,
+        "w_src_normal_proxy": 0.08,
+        "w_aux_normal_proxy": 0.04,
+        "w_depth_edge": 0.1,
+        "use_opacity_compact": true,
+        "w_opacity_compact": 0.0025,
+        "use_opacity_tv": true,
+        "w_opacity_tv": 0.0005,
+        "w_mask_dice": 0.6,
+        "early_stop_patience": 7,
+        "best_metric": "meshval_combined"
+      },
+      "MeshValConfig": {
+        "enabled": true,
+        "every_n_epochs": 1,
+        "n_val_samples": 12,
+        "mesh_resolution": 128,
+        "mesh_threshold": 12.0,
+        "n_cd": 10000,
+        "n_tmd": 1024,
+        "fscore_threshold": 0.02
+      },
+      "LossConfig": {
+        "w_rgb_l1": 1.0,
+        "w_bg_l1": 0.2,
+        "w_mask_bce": 0.5,
+        "w_mask_dice": 0.0,
+        "w_depth": 0.0,
+        "w_normal_proxy": 0.0,
+        "w_depth_edge": 0.0
+      },
+      "InferenceConfig": {
+        "cond_size_infer": 320,
+        "mesh_resolution": 128,
+        "mesh_threshold": 12.0,
+        "use_gpu": true,
+        "fallback_cpu": true,
+        "keep_largest_component": true,
+        "smooth_iterations": 1
+      }
+    },
+    "observed_history_fields": {
+      "epoch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17"
+      ]
+    },
+    "trainable_ratio": null
+  },
+  "T3": {
+    "optimizer": "AdamW",
+    "notebook_defaults": {
+      "SEED": 42,
+      "WEIGHT_NAME": "model.ckpt",
+      "FREEZE_STRATEGY": "T3_wider_lastblocks_depthnormal_meshval",
+      "MAX_TRAINABLE_RATIO": 0.35,
+      "BEST_EPOCH_CRITERION": "score_composite"
+    },
+    "config_class_defaults": {
+      "RenderTrainConfig": {
+        "cond_size": 256,
+        "render_size": 112,
+        "n_total_views": 36,
+        "elevation_deg": 0.0,
+        "camera_distance": 2.2,
+        "fovy_deg": 45.0,
+        "crop_foreground": true,
+        "crop_pad_ratio": 0.12
+      },
+      "TrainConfig": {
+        "epochs": 24,
+        "min_epochs": 10,
+        "batch_size": 1,
+        "grad_accum_steps": 4,
+        "mixed_precision": true,
+        "num_workers": 0,
+        "lr_head": 4e-05,
+        "lr_encoder": 8e-07,
+        "weight_decay": 0.0001,
+        "grad_clip": 1.0,
+        "use_scheduler": true,
+        "scheduler_factor": 0.5,
+        "scheduler_patience": 2,
+        "scheduler_min_lr": 5e-07,
+        "use_multiview_aux": true,
+        "aux_views_per_sample": 2,
+        "aux_min_gap": 2,
+        "aux_loss_prob": 0.9,
+        "w_src_rgb": 0.9,
+        "w_src_bg": 0.18,
+        "w_src_mask": 1.35,
+        "w_aux_rgb": 0.4,
+        "w_aux_bg": 0.0,
+        "w_aux_mask": 0.9,
+        "use_depth_loss": true,
+        "use_normal_proxy_loss": true,
+        "w_src_depth": 0.9,
+        "w_aux_depth": 0.45,
+        "w_src_normal_proxy": 0.1,
+        "w_aux_normal_proxy": 0.05,
+        "w_depth_edge": 0.12,
+        "use_opacity_compact": true,
+        "w_opacity_compact": 0.003,
+        "use_opacity_tv": true,
+        "w_opacity_tv": 0.0007,
+        "w_mask_dice": 0.65,
+        "early_stop_patience": 7,
+        "best_metric": "meshval_combined"
+      },
+      "MeshValConfig": {
+        "enabled": true,
+        "every_n_epochs": 1,
+        "n_val_samples": 12,
+        "mesh_resolution": 128,
+        "mesh_threshold": 12.0,
+        "n_cd": 10000,
+        "n_tmd": 1024,
+        "fscore_threshold": 0.02
+      },
+      "LossConfig": {
+        "w_rgb_l1": 1.0,
+        "w_bg_l1": 0.2,
+        "w_mask_bce": 0.5,
+        "w_mask_dice": 0.0,
+        "w_depth": 0.0,
+        "w_normal_proxy": 0.0,
+        "w_depth_edge": 0.0
+      },
+      "InferenceConfig": {
+        "cond_size_infer": 320,
+        "mesh_resolution": 128,
+        "mesh_threshold": 12.0,
+        "use_gpu": true,
+        "fallback_cpu": true,
+        "keep_largest_component": true,
+        "smooth_iterations": 1
+      }
+    },
+    "observed_history_fields": {
+      "epoch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ]
+    },
+    "trainable_ratio": null
+  },
+  "T4": {
+    "optimizer": "AdamW",
+    "notebook_defaults": {
+      "SEED": 42,
+      "WEIGHT_NAME": "model.ckpt",
+      "FREEZE_STRATEGY": "T4_topologyaware_depthnormal_refine_meshval",
+      "MAX_TRAINABLE_RATIO": 0.45,
+      "BEST_EPOCH_CRITERION": "score_composite"
+    },
+    "config_class_defaults": {
+      "RenderTrainConfig": {
+        "cond_size": 256,
+        "render_size": 128,
+        "n_total_views": 36,
+        "elevation_deg": 0.0,
+        "camera_distance": 2.2,
+        "fovy_deg": 45.0,
+        "crop_foreground": true,
+        "crop_pad_ratio": 0.12
+      },
+      "TrainConfig": {
+        "epochs": 20,
+        "min_epochs": 8,
+        "batch_size": 1,
+        "grad_accum_steps": 4,
+        "mixed_precision": true,
+        "num_workers": 0,
+        "lr_head": 2e-05,
+        "lr_encoder": 3e-07,
+        "weight_decay": 0.0001,
+        "grad_clip": 1.0,
+        "use_scheduler": true,
+        "scheduler_factor": 0.5,
+        "scheduler_patience": 2,
+        "scheduler_min_lr": 5e-07,
+        "use_multiview_aux": true,
+        "aux_views_per_sample": 3,
+        "aux_min_gap": 2,
+        "aux_loss_prob": 0.9,
+        "w_src_rgb": 0.65,
+        "w_src_bg": 0.12,
+        "w_src_mask": 1.6,
+        "w_aux_rgb": 0.3,
+        "w_aux_bg": 0.0,
+        "w_aux_mask": 1.0,
+        "use_depth_loss": true,
+        "use_normal_proxy_loss": true,
+        "w_src_depth": 1.1,
+        "w_aux_depth": 0.55,
+        "w_src_normal_proxy": 0.14,
+        "w_aux_normal_proxy": 0.07,
+        "w_depth_edge": 0.18,
+        "use_opacity_compact": true,
+        "w_opacity_compact": 0.0045,
+        "use_opacity_tv": true,
+        "w_opacity_tv": 0.001,
+        "w_mask_dice": 0.8,
+        "early_stop_patience": 6,
+        "best_metric": "meshval_combined"
+      },
+      "MeshValConfig": {
+        "enabled": true,
+        "every_n_epochs": 1,
+        "n_val_samples": 12,
+        "mesh_resolution": 128,
+        "mesh_threshold": 12.0,
+        "n_cd": 10000,
+        "n_tmd": 1024,
+        "fscore_threshold": 0.02
+      },
+      "LossConfig": {
+        "w_rgb_l1": 1.0,
+        "w_bg_l1": 0.2,
+        "w_mask_bce": 0.5,
+        "w_mask_dice": 0.0,
+        "w_depth": 0.0,
+        "w_normal_proxy": 0.0,
+        "w_depth_edge": 0.0
+      },
+      "InferenceConfig": {
+        "cond_size_infer": 320,
+        "mesh_resolution": 128,
+        "mesh_threshold": 12.0,
+        "use_gpu": true,
+        "fallback_cpu": true,
+        "keep_largest_component": true,
+        "smooth_iterations": 1
+      }
+    },
+    "observed_history_fields": {
+      "epoch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ]
+    },
+    "trainable_ratio": null
+  },
+  "I1": {
+    "optimizer": "AdamW",
+    "notebook_defaults": {
+      "SEED": 42,
+      "BATCH_SIZE": 1,
+      "I2_TARGET_MIN_TRAINABLE": 200000,
+      "I2_TARGET_MAX_TRAINABLE": 1500000,
+      "I1_WARMUP_EPOCHS": 24,
+      "I2_EPOCHS": 0,
+      "I3_EPOCHS": 0,
+      "LR_DECODER": 8e-06,
+      "LR_BODY": 0.0,
+      "WEIGHT_DECAY": 0.0001,
+      "RGB_FG_LOSS_WEIGHT": 1.0,
+      "RGB_BG_LOSS_WEIGHT": 0.03,
+      "MASK_LOSS_WEIGHT": 0.65,
+      "MASK_EDGE_LOSS_WEIGHT": 0.12,
+      "DEPTH_LOSS_WEIGHT": 0.55,
+      "NORMAL_LOSS_WEIGHT": 0.55,
+      "SYMMETRY_LOSS_WEIGHT": 0.015,
+      "ANCHOR_LOSS_WEIGHT": 0.0005,
+      "FT_RUN_FULL_BATCH": true
+    },
+    "config_class_defaults": {},
+    "observed_history_fields": {
+      "epoch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "trainable_params": [
+        "204316"
+      ]
+    },
+    "trainable_ratio": null
+  },
+  "I2": {
+    "optimizer": "AdamW",
+    "notebook_defaults": {
+      "SEED": 42,
+      "BATCH_SIZE": 1,
+      "I2_TARGET_MIN_TRAINABLE": 200000,
+      "I2_TARGET_MAX_TRAINABLE": 1500000,
+      "I1_WARMUP_EPOCHS": 36,
+      "I2_EPOCHS": 0,
+      "I3_EPOCHS": 0,
+      "LR_DECODER": 6e-06,
+      "LR_BODY": 0.0,
+      "WEIGHT_DECAY": 0.0001,
+      "RGB_FG_LOSS_WEIGHT": 1.0,
+      "RGB_BG_LOSS_WEIGHT": 0.02,
+      "MASK_LOSS_WEIGHT": 1.15,
+      "MASK_EDGE_LOSS_WEIGHT": 0.25,
+      "DEPTH_LOSS_WEIGHT": 1.15,
+      "NORMAL_LOSS_WEIGHT": 1.1,
+      "SYMMETRY_LOSS_WEIGHT": 0.025,
+      "ANCHOR_LOSS_WEIGHT": 0.0015,
+      "FT_RUN_FULL_BATCH": true
+    },
+    "config_class_defaults": {},
+    "observed_history_fields": {
+      "epoch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "trainable_params": [
+        "204316"
+      ]
+    },
+    "trainable_ratio": null
+  },
+  "I3": {
+    "optimizer": "AdamW",
+    "notebook_defaults": {
+      "SEED": 42,
+      "BATCH_SIZE": 1,
+      "I2_TARGET_MIN_TRAINABLE": 6000000,
+      "I2_TARGET_MAX_TRAINABLE": 14000000,
+      "I1_WARMUP_EPOCHS": 0,
+      "I2_EPOCHS": 28,
+      "I3_EPOCHS": 0,
+      "LR_DECODER": 5e-06,
+      "LR_BODY": 1.5e-07,
+      "WEIGHT_DECAY": 8e-05,
+      "RGB_FG_LOSS_WEIGHT": 0.85,
+      "RGB_BG_LOSS_WEIGHT": 0.015,
+      "MASK_LOSS_WEIGHT": 1.25,
+      "MASK_EDGE_LOSS_WEIGHT": 0.3,
+      "DEPTH_LOSS_WEIGHT": 1.25,
+      "NORMAL_LOSS_WEIGHT": 1.25,
+      "SYMMETRY_LOSS_WEIGHT": 0.035,
+      "ANCHOR_LOSS_WEIGHT": 0.003,
+      "FT_RUN_FULL_BATCH": true
+    },
+    "config_class_defaults": {},
+    "observed_history_fields": {
+      "epoch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "trainable_params": [
+        "16468508"
+      ]
+    },
+    "trainable_ratio": null
+  },
+  "I4": {
+    "optimizer": "AdamW",
+    "notebook_defaults": {
+      "SEED": 42,
+      "BATCH_SIZE": 1,
+      "I2_TARGET_MIN_TRAINABLE": 8000000,
+      "I2_TARGET_MAX_TRAINABLE": 20000000,
+      "I4_EPOCHS": 18,
+      "LR_DECODER": 2e-06,
+      "LR_BODY": 5e-08,
+      "WEIGHT_DECAY": 0.0001,
+      "RGB_FG_LOSS_WEIGHT": 0.55,
+      "RGB_BG_LOSS_WEIGHT": 0.005,
+      "MASK_LOSS_WEIGHT": 1.75,
+      "MASK_EDGE_LOSS_WEIGHT": 0.6,
+      "DEPTH_LOSS_WEIGHT": 1.6,
+      "DEPTH_EDGE_LOSS_WEIGHT": 0.45,
+      "DEPTH_SMOOTH_LOSS_WEIGHT": 0.015,
+      "NORMAL_LOSS_WEIGHT": 1.6,
+      "NORMAL_EDGE_LOSS_WEIGHT": 0.35,
+      "SYMMETRY_LOSS_WEIGHT": 0.08,
+      "ANCHOR_LOSS_WEIGHT": 0.02,
+      "FT_RUN_FULL_BATCH": true
+    },
+    "config_class_defaults": {},
+    "observed_history_fields": {
+      "epoch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "trainable_params": [
+        "16468508"
+      ]
+    },
+    "trainable_ratio": null
+  }
+}

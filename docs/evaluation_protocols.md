@@ -1,0 +1,23 @@
+﻿# Evaluation protocols
+
+The CSV values are retained as exported. Each table below describes its own evaluated samples and implementation.
+
+| Table | Evidence and coverage | Aggregation |
+| --- | --- | --- |
+| [Calibrated ranking](../results/calibrated_render_geometry_ranking.csv) | [Calibrated evaluator](../notebooks/04_evaluation/calibrated_render_and_geometry.ipynb). 128 mesh/view rows across 11 experiments. Ten have 12 rows each from masks 1, 4 and 21. Wonder3D has eight rows from masks 1 and 4. Views 000, 009, 018 and 027 for each included object. | Per-experiment means over sample rows, excluding missing values per metric. Render and geometry rank losses are independently min-max normalized and mixed 50/50, with missing rank loss filled at 1. |
+| [Alignment-audit final](../results/alignment_audit_final_stage.csv) and [pre/post](../results/alignment_audit_prepost_wide.csv) | [Alignment audit](../notebooks/05_post_optimization/alignment_audit_post_optimization.ipynb). Mask 1 only, views 000, 006, 012, 018, 024 and 030. Eleven experiments and 66 final-stage rows. The paired export has 132 rows covering oriented raw and final smooth. | Arithmetic means by model family and experiment, with stage grouping for pre/post. The final Wonder3D row matches four rounded defense-slide geometry values. |
+| [Training-template aggregate](../results/template_guided_prepost_by_model.csv) | [Template-guided evaluator](../notebooks/05_post_optimization/template_guided_optimization.ipynb). I1 and T1–T3 cover masks 1, 4 and 21. Wonder3D covers masks 1 and 4. Four views per object (000, 009, 018, 027), 56 samples and 392 stage rows. | Inner join of oriented-raw and final-smooth rows by sample, followed by model-level means of per-sample metrics and improvement percentages. |
+
+## Geometry and render definitions
+
+| Protocol | Geometry | Render |
+| --- | --- | --- |
+| Calibrated | All 128 saved rows enable GT bbox center alignment and uniform max-extent scale after manifest orientation. Trimesh surface sampling targets 4,096 points, with vertex fallback. CD sums the two directed mean Euclidean NN distances. UHD95 takes the larger directed P95. The maximum sampled Hausdorff distance is a separate field. F-score uses strict distance < 0.03 in aligned coordinates. Thickness error is the absolute difference of minimum/maximum bbox extent ratios. | The consumer imports saved silhouette IoU, `depth_mae_intersection_si` and `normal_cosine_intersection` preferentially. The exact producer and its scale-invariant depth transform, normal convention and masks remain unresolved. The archived table and orientation metadata alone cannot establish those formulas. |
+| Alignment audit | Manual transforms, GT bbox center/scale and ICP against the test GT precede refinement. Reporting samples 20,000 geometry points, divides distances by the GT bbox diagonal, sums the directed mean NN distances for CD, and uses prediction-to-GT P95 for UHD. F-score uses strict < 0.02 and thickness error is the absolute difference in Z/X bbox ratios. | Front point rasterization at 256 px uses 60,000 sampled points and GT-derived bounds. Silhouette IoU is intersection/union. Depth MAE uses finite overlapping pixels and divides by the GT depth-axis extent. Normal cosine is the mean of the clipped absolute dot product on the overlap. |
+| Training-template | 4,096 sampled surface points with vertex fallback, in oriented coordinates. The definitions of CD, UHD95 and F-score threshold match calibrated geometry. Thickness error uses fixed Y/X bbox ratios. | The released aggregate contains geometry and mesh topology fields. |
+
+## Ground-truth access
+
+- **Independent single-view reconstruction.** The baseline and fine-tuned models produce each prediction from a single image, with dataset masks available for preprocessing in the recorded benchmark. Imported GT assets and alignment enter downstream. The Gradio service runs the image-to-mesh path without test GT meshes.
+- **Evaluation alignment.** The calibrated notebook evaluates an oriented, bbox-aligned copy of a saved prediction. The checkpoint has already produced the mesh when GT bbox information is applied.
+- **Reference-assisted refinement.** The alignment audit feeds the GT-aligned and ICP-refined mesh to later stages. The training-template workflow uses multi-view target mask descriptors for template selection and may align to GT test bounds before refinement. Both are reference-assisted, even though their initial predictions came from one image. The alignment-audit before stage records manual orientation; the after stage additionally includes bbox alignment and ICP. Its delta includes alignment gains.
